@@ -28,6 +28,123 @@ def _to_srgb(c):
     return max(0, min(255, round(v * 255)))
 
 
+def _relative_luminance(hex_color):
+    r, g, b = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    return 0.2126 * _to_linear(r) + 0.7152 * _to_linear(g) + 0.0722 * _to_linear(b)
+
+
+def _lift_lightness(hex_color, delta_l):
+    r, g, b = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    l = min(0.95, max(0.0, l + delta_l))
+    rr, gg, bb = colorsys.hls_to_rgb(h, l, s)
+    return "#{:02X}{:02X}{:02X}".format(int(rr * 255 + 0.5), int(gg * 255 + 0.5), int(bb * 255 + 0.5))
+
+
+def _set_lightness(hex_color, target_l):
+    r, g, b = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    rr, gg, bb = colorsys.hls_to_rgb(h, min(0.95, max(0.0, target_l)), s)
+    return "#{:02X}{:02X}{:02X}".format(int(rr * 255 + 0.5), int(gg * 255 + 0.5), int(bb * 255 + 0.5))
+
+
+def _lightness_for_luminance(hex_color, min_luminance):
+    r, g, b = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    lo, hi = l, 0.95
+    for _ in range(32):
+        mid = (lo + hi) / 2
+        cand = _set_lightness(hex_color, mid)
+        if _relative_luminance(cand) < min_luminance:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def ensure_stops_legible_on_dark(stops, min_luminance=0.16):
+    """Ensure gradient stops are readable on dark backgrounds while preserving shape.
+
+    Instead of lifting every stop by the same amount (which washes out bright stops),
+    remap HLS lightness so the darkest stop meets the floor and lighter stops keep
+    their relative spacing up to the original maximum.
+    """
+    if not stops:
+        return stops
+    lums = [_relative_luminance(s) for s in stops]
+    if min(lums) >= min_luminance:
+        return list(stops)
+
+    hls = []
+    for s in stops:
+        r, g, b = [int(s[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        hls.append(colorsys.rgb_to_hls(r, g, b))
+
+    darkest_idx = min(range(len(stops)), key=lambda i: lums[i])
+    min_l = hls[darkest_idx][1]
+    floor_l = _lightness_for_luminance(stops[darkest_idx], min_luminance)
+    max_l = max(l for _, l, _ in hls)
+    if max_l <= min_l:
+        return [_set_lightness(s, floor_l) for s in stops]
+
+    # Remap [min_l, max_l] -> [floor_l, max(floor_l, max_l)] preserving relative spacing.
+    target_max = max(max_l, floor_l)
+    span = max_l - min_l
+    out = []
+    for s, (_, l, _) in zip(stops, hls):
+        t = (l - min_l) / span
+        new_l = floor_l + t * (target_max - floor_l)
+        c = _set_lightness(s, new_l)
+        if _relative_luminance(c) < min_luminance:
+            c = _set_lightness(s, _lightness_for_luminance(s, min_luminance))
+        out.append(c)
+    return out
+
+
+def spread_stops(stops, min_luminance=0.16, min_l_span=0.26):
+    """Increase lightness contrast across stops when the gradient looks too flat.
+
+    Preserves hue/saturation and relative lightness ordering, then reapplies the
+    dark-background legibility floor.
+    """
+    if len(stops) < 2:
+        return ensure_stops_legible_on_dark(list(stops), min_luminance=min_luminance)
+
+    hls = []
+    for s in stops:
+        r, g, b = [int(s[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        hls.append(colorsys.rgb_to_hls(r, g, b))
+
+    ls = [l for _, l, _ in hls]
+    lo, hi = min(ls), max(ls)
+    span = hi - lo
+    if span >= min_l_span:
+        return ensure_stops_legible_on_dark(list(stops), min_luminance=min_luminance)
+
+    mid = (lo + hi) / 2
+    new_lo = mid - min_l_span / 2
+    new_hi = mid + min_l_span / 2
+    # Keep within a readable range on dark terminals; leave room for highlights.
+    floor_l = 0.34
+    ceil_l = 0.76
+    if new_lo < floor_l:
+        new_lo, new_hi = floor_l, floor_l + min_l_span
+    if new_hi > ceil_l:
+        new_hi, new_lo = ceil_l, ceil_l - min_l_span
+
+    out = []
+    for (h, l, s), orig in zip(hls, stops):
+        t = 0.5 if span == 0 else (l - lo) / span
+        nl = new_lo + t * (new_hi - new_lo)
+        out.append(_set_lightness(orig, nl))
+    return ensure_stops_legible_on_dark(out, min_luminance=min_luminance)
+
+
+def ensure_legible_on_dark(hex_color, min_luminance=0.16):
+    """Lift a single color's lightness until readable on dark terminal backgrounds."""
+    return ensure_stops_legible_on_dark([hex_color], min_luminance=min_luminance)[0]
+
+
 def lerp(a, b, t):
     a = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
     b = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
@@ -169,8 +286,9 @@ def extract_stops(image_path, n=8):
         l = min(0.72, max(0.28, l * 1.08 + 0.03))
         s = min(1.0, s * 1.05)
         rr, gg, bb = colorsys.hls_to_rgb(h2, l, s)
-        stops.append("#{:02X}{:02X}{:02X}".format(int(rr * 255 + 0.5), int(gg * 255 + 0.5), int(bb * 255 + 0.5)))
-    return stops, str(image_path)
+        stop = "#{:02X}{:02X}{:02X}".format(int(rr * 255 + 0.5), int(gg * 255 + 0.5), int(bb * 255 + 0.5))
+        stops.append(stop)
+    return spread_stops(stops), str(image_path)
 
 
 def build_config(stops, theme_name):
@@ -282,6 +400,7 @@ def main():
     resolved = resolve_wallpaper_path(wallpaper) if wallpaper else None
     stops, used = extract_stops(resolved, args.stops)
     if stops:
+        stops = spread_stops(stops)
         name = Path(used).stem
         # try to get a nicer name from wallpaper package
         p = Path(used)
@@ -293,7 +412,7 @@ def main():
         print(f"Wallpaper: {used}", file=sys.stderr)
         print(f"Stops: {', '.join(stops)}", file=sys.stderr)
     else:
-        stops = list(DEFAULT_STOPS)
+        stops = spread_stops(list(DEFAULT_STOPS))
         if wallpaper:
             print(f"Warning: could not extract gradient from {wallpaper!r}, using fallback", file=sys.stderr)
         else:
