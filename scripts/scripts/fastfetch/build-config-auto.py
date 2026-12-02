@@ -326,7 +326,7 @@ def build_config(stops, theme_name):
         ("󰍛  gpu     ", {"type": "gpu", "format": "{name}"}),
         ("󰍹  display ", {"type": "display"}),
         ("󰑭  memory  ", {"type": "memory", "format": f"{{percentage-bar}}  {{percentage}}  {{##{SLATE[1:]}}}{{used}} / {{total}}"}),
-        ("  disk    ", {"type": "disk", "format": f"{{size-percentage-bar}}  {{size-percentage}}  {{mountpoint}} {{##{SLATE[1:]}}}({{size-used}} / {{size-total}} ({{filesystem}}))"}),
+        ("  disk {index}  ", {"type": "disk", "format": f"{{size-percentage-bar}}  {{size-percentage}}  {{mountpoint}} {{##{SLATE[1:]}}}({{size-used}} / {{size-total}} ({{filesystem}}))"}),
         ("  wifi    ", {"type": "wifi", "key": "", "format": "{ssid}"}),
         ("󰩟  lan     ", {"type": "localip", "key": "", "compact": True}),
         ("󰩟  wan     ", {"type": "publicip", "key": "", "keyColor": "", "timeout": 1000}),

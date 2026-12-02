@@ -162,7 +162,7 @@
     {
       "type": "disk",
       "format": "{size-percentage-bar}  {size-percentage}  {mountpoint} {##948CB8}({size-used} / {size-total} ({filesystem}))",
-      "key": "  disk    ",
+      "key": "  disk {index}  ",
       "keyColor": "#B88CB1"
     },
     {
