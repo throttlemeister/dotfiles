@@ -161,24 +161,9 @@
     },
     {
       "type": "disk",
-      "folders": "/",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  root    ",
+      "format": "{size-percentage-bar}  {size-percentage}  {mountpoint} {##948CB8}({size-used} / {size-total} ({filesystem}))",
+      "key": "  disk    ",
       "keyColor": "#B88CB1"
-    },
-    {
-      "type": "disk",
-      "folders": "/home",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  home    ",
-      "keyColor": "#C08CA8"
-    },
-    {
-      "type": "disk",
-      "folders": "/home/throttlemeister/games",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  games   ",
-      "keyColor": "#C58D98"
     },
     {
       "type": "wifi",
