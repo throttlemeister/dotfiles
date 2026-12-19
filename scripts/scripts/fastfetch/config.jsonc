@@ -1,6 +1,6 @@
 // Wallpaper gradient (Next) — fastfetch theme, generated
 // Gradient sampled from wallpaper (top to bottom):
-// #7962B4, #7B64B4, #816EB8, #8375BB, #8477BC, #8B87C1, #8A89C5, #8681C6, #8C86C4, #8D84C2, #B19CB4, #D7B596, #D8B28C, #D6A986, #DBB88E
+// #7A62B4, #8071BA, #8A82BF, #8784C4, #8D87C5, #AD99B4, #D9B590, #DAB18C
 // The gecko and the key column share this gradient. Values stay frost-white;
 // percentages and bars turn teal -> amber -> red only when something needs attention.
 {
@@ -9,14 +9,14 @@
     "type": "data",
     "source": "$1        ⣀⣤⣴⣶⣾⣿⣿⣿⣿⣿⣿⣶⣶⣦⣤⣰⣶⣶⣤⣤⣀⡀\n$2    ⢀⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢩⡤⢍⢷⡀\n$3  ⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⠿⣧⡘⠿⢛⣼⣧\n$4 ⣴⣿⣿⠿⠿⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣭⣙⣋⣩⡄\n$5⣼⣿⡟⠁⣠⣶⣶⣤⡀⠙⢿⣿⣿⣿⠿⠛⠻⠿⣿⣿⣿⣿⠛⠛⠛⠛⠛⠛⠛⠉⠁\n$6⣿⣿⡁⢸⣿⣁⡈⠹⣿⡆⠈⢿⣿⡇    ⠈⠻⣿⣿\n$7⠘⣿⣷⣄⠙⠛⠋⣠⣿⡇  ⠙⠁      ⠈⠙⠣\n$8 ⠈⠛⠿⣿⣿⣿⠿⠋",
     "color": {
-      "1": "#7962B4",
-      "2": "#816EB8",
-      "3": "#8477BC",
-      "4": "#8A89C5",
-      "5": "#8C86C4",
-      "6": "#B19CB4",
-      "7": "#D8B28C",
-      "8": "#DBB88E"
+      "1": "#7A62B4",
+      "2": "#8071BA",
+      "3": "#8A82BF",
+      "4": "#8784C4",
+      "5": "#8D87C5",
+      "6": "#AD99B4",
+      "7": "#D9B590",
+      "8": "#DAB18C"
     },
     "padding": {
       "top": 5,
@@ -77,131 +77,116 @@
     },
     {
       "type": "custom",
-      "format": "{##7962B4}━{##7A63B4}━{##7A63B4}━{##7B64B4}━{##7C66B5}━{##7E69B6}━{##806CB7}━{##816FB8}━{##8271B9}━{##8273BA}━{##8375BB}━{##8376BB}━{##8476BC}━{##8477BC}━{##857ABD}━{##877FBE}━{##8983C0}━{##8B87C1}━{##8B88C2}━{##8A88C4}━{##8A89C5}━{##8987C5}━{##8885C6}━{##8782C6}━{##8782C6}━{##8983C5}━{##8A85C5}━{##8C86C4}━{##8C85C3}━{##8D85C3}━{##8D84C2}━{##968ABF}━{##A191BB}━{##AC98B6}━{##B69FB1}━{##C2A7A8}━{##CDAF9F}━{##D7B596}━{##D7B493}━{##D8B390}━{##D8B28D}━{##D8B08B}━{##D7AD89}━{##D6AB87}━{##D7AB87}━{##D8AF89}━{##DAB48C}━{##DBB88E}━{#}"
+      "format": "{##7A62B4}━{##7B64B5}━{##7C67B6}━{##7D69B7}━{##7E6BB8}━{##7F6DB8}━{##7F70B9}━{##8072BA}━{##8274BB}━{##8477BC}━{##857ABC}━{##867CBD}━{##887FBE}━{##8981BF}━{##8A82BF}━{##8982C0}━{##8983C1}━{##8883C2}━{##8883C2}━{##8884C3}━{##8784C4}━{##8884C4}━{##8985C4}━{##8A85C4}━{##8A86C5}━{##8B86C5}━{##8C87C5}━{##8E87C5}━{##938AC2}━{##988DC0}━{##9D90BD}━{##A292BB}━{##A695B8}━{##AB98B6}━{##B09BB2}━{##B89FAD}━{##BEA4A8}━{##C5A8A3}━{##CBAC9D}━{##D1B098}━{##D7B492}━{##D9B590}━{##D9B48F}━{##D9B38E}━{##DAB38E}━{##DAB28D}━{##DAB28D}━{##DAB18C}━{#}"
     },
     {
       "type": "kernel",
       "format": "{release}",
       "key": "  kernel  ",
-      "keyColor": "#7962B4"
+      "keyColor": "#7A62B4"
     },
     {
       "type": "disk",
       "folders": "/",
       "format": "{create-time:10} ({days} days)",
       "key": "  os age  ",
-      "keyColor": "#7A63B4"
+      "keyColor": "#7D68B7"
     },
     {
       "type": "uptime",
       "key": "󰅐  uptime  ",
-      "keyColor": "#7E69B6"
+      "keyColor": "#7F6FB9"
     },
     {
       "type": "packages",
       //"format": "{rpm} rpm{?flatpak-all} · {flatpak-all} flatpak{?}",
       "key": "󰏖  pkgs    ",
-      "keyColor": "#8170B9"
+      "keyColor": "#8275BB"
     },
     {
       "type": "shell",
       "format": "{pretty-name} {version}",
       "key": "  shell   ",
-      "keyColor": "#8375BB"
+      "keyColor": "#877CBD"
     },
     "break",
     {
       "type": "de",
       "format": "{pretty-name} {version}",
       "key": "  desktop ",
-      "keyColor": "#8476BC"
+      "keyColor": "#8A82BF"
     },
     {
       "type": "lm",
       "format": "{pretty-name}",
       "key": "󰧨  login   ",
-      "keyColor": "#877EBE"
+      "keyColor": "#8983C1"
     },
     {
       "type": "wm",
       "format": "{pretty-name} · {protocol-name}",
       "key": "  session ",
-      "keyColor": "#8B87C2"
+      "keyColor": "#8784C3"
     },
     {
       "type": "terminal",
       "format": "{pretty-name} {version}",
       "key": "  term    ",
-      "keyColor": "#8A89C5"
+      "keyColor": "#8985C4"
     },
     "break",
     {
       "type": "cpu",
       "format": "{name} · {cores-logical} threads",
       "key": "󰻠  cpu     ",
-      "keyColor": "#8784C6"
-    },
-    {
-      "type": "gpu",
-      "format": "{name}",
-      "key": "󰍛  gpu     ",
-      "keyColor": "#8883C5"
-    },
-    {
-      "type": "display",
-      "key": "󰍹  display ",
-      "keyColor": "#8C86C4"
+      "keyColor": "#8B86C5"
     },
     {
       "type": "memory",
       "format": "{percentage-bar}  {percentage}  {##948CB8}{used} / {total}",
       "key": "󰑭  memory  ",
-      "keyColor": "#8D84C2"
+      "keyColor": "#9189C3"
+    },
+    {
+      "type": "gpu",
+      "format": "{name}",
+      "key": "󰍛  gpu     ",
+      "keyColor": "#9F91BC"
+    },
+    {
+      "type": "display",
+      "key": "󰍹  display ",
+      "keyColor": "#AB98B5"
     },
     {
       "type": "disk",
-      "folders": "/",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  root    ",
-      "keyColor": "#A393BA"
-    },
-    {
-      "type": "disk",
-      "folders": "/home",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  home    ",
-      "keyColor": "#BEA4AB"
-    },
-    {
-      "type": "disk",
-      "folders": "/home/throttlemeister/games",
-      "format": "{size-percentage-bar}  {size-percentage}  {##948CB8}{size-used} / {size-total}",
-      "key": "  games   ",
-      "keyColor": "#D7B595"
+      "format": "{size-percentage-bar}  {size-percentage}  {mountpoint} {##948CB8}({size-used} / {size-total} ({filesystem}))",
+      "key": "  disk {index}  ",
+      "keyColor": "#BEA4A8"
     },
     {
       "type": "wifi",
       "key": "  wifi    ",
       "format": "{ssid}",
-      "keyColor": "#D8B38E"
+      "keyColor": "#D0AF99"
     },
     {
       "type": "localip",
       "key": "󰩟  lan     ",
       "compact": true,
-      "keyColor": "#D7AD89"
+      "keyColor": "#D9B48F"
     },
     {
       "type": "publicip",
       "key": "󰩟  wan     ",
-      "keyColor": "#D7AD88",
+      "keyColor": "#DAB38E",
       "timeout": 1000
     },
     {
       "type": "battery",
       "format": "{capacity-bar}  {capacity}  {##948CB8}{status}",
       "key": "  power   ",
-      "keyColor": "#DBB88E"
+      "keyColor": "#DAB18C"
     }
   ]
 }
