@@ -146,18 +146,18 @@
       "type": "memory",
       "format": "{percentage-bar}  {percentage}  {##948CB8}{used} / {total}",
       "key": "󰑭  memory  ",
-      "keyColor": "#AC8DB6"
+      "keyColor": "#9989BD"
     },
     {
       "type": "gpu",
       "format": "{name}",
       "key": "󰍛  gpu     ",
-      "keyColor": "#9989BD"
+      "keyColor": "#A08FBB"
     },
     {
       "type": "display",
       "key": "󰍹  display ",
-      "keyColor": "#A08FBB"
+      "keyColor": "#AC8DB6"
     },
     {
       "type": "disk",
